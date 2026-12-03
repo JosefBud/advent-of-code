@@ -123,12 +123,12 @@ export const getCallerFilePath = () => {
 
 export const getInput = () => {
   const path = getCallerFilePath();
-  return fsSync.readFileSync(path + '/input.txt', { encoding: 'ascii' });
+  return fsSync.readFileSync(path + '/input.txt', { encoding: 'utf-8' });
 };
 
 export const getExampleInput = () => {
   const path = getCallerFilePath();
   return fsSync.readFileSync(path + '/example-input.txt', {
-    encoding: 'ascii',
+    encoding: 'utf-8',
   });
 };
