@@ -2,6 +2,7 @@
 import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
 import spawn from 'node:child_process';
+import util from 'node:util';
 import { __dirname, int } from '../util/index.ts';
 import env from '../.env.json' with { type: 'json' };
 
@@ -25,15 +26,23 @@ const sleep = async (ms: number = 1000) =>
  */
 async function main() {
   // Use year and day arguments, or default to today's date
-  const yearArgIdx = process.argv.indexOf('--year');
-  const dayArgIdx = process.argv.indexOf('--day');
-  const openArgIdx = process.argv.indexOf('--open-code');
-  const year =
-    yearArgIdx !== -1
-      ? int(process.argv[yearArgIdx + 1])
-      : new Date().getFullYear();
-  const day =
-    dayArgIdx !== -1 ? int(process.argv[dayArgIdx + 1]) : new Date().getDate();
+  const {
+    values: { year, day, 'open-code': openCode },
+  } = util.parseArgs({
+    options: {
+      year: {
+        type: 'string',
+        short: 'y',
+        default: new Date().getFullYear().toString(),
+      },
+      day: {
+        type: 'string',
+        short: 'd',
+        default: new Date().getDate().toString(),
+      },
+      'open-code': { type: 'boolean', short: 'code', default: false },
+    },
+  });
   const dirPath = __dirname() + `/../${year}/${day}`;
   const puzzleUrl = `https://adventofcode.com/${year}/day/${day}`;
 
@@ -83,7 +92,7 @@ async function main() {
   }
 
   spawn.exec(`open ${puzzleUrl}`);
-  if (openArgIdx !== -1) {
+  if (openCode) {
     spawn.exec(`code ${dirPath}/part1.ts`);
   }
 }
