@@ -4,11 +4,12 @@
   "description": "My repo for Advent of Code solves",
   "type": "module",
   "scripts": {
-    "start": "node --experimental-strip-types scripts/daily-bootstrap.ts",
-    "test": "node --experimental-strip-types --test ./**/*.spec.ts ./**/**/*.spec.ts",
-    "test:cov": "node --experimental-strip-types --test --experimental-test-coverage ./**/*.spec.ts ./**/**/*.spec.ts",
-    "test:watch": "node --experimental-strip-types --test --watch ./**/*.spec.ts ./**/**/*.spec.ts",
-    "test:cov:watch": "node --experimental-strip-types --test --watch --experimental-test-coverage **/*.spec.ts"
+    "bootstrap": "node scripts/daily-bootstrap.ts",
+    "start": "node scripts/exec-solution.ts",
+    "test": "node --test ./**/*.spec.ts ./**/**/*.spec.ts",
+    "test:cov": "node --test --experimental-test-coverage ./**/*.spec.ts ./**/**/*.spec.ts",
+    "test:watch": "node --test --watch ./**/*.spec.ts ./**/**/*.spec.ts",
+    "test:cov:watch": "node --test --watch --experimental-test-coverage **/*.spec.ts"
   },
   "repository": {
     "type": "git",
