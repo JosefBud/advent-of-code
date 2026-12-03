@@ -40,7 +40,7 @@ async function main() {
         short: 'd',
         default: new Date().getDate().toString(),
       },
-      'open-code': { type: 'boolean', short: 'code', default: false },
+      'open-code': { type: 'boolean', short: 'o', default: false },
     },
   });
   const dirPath = __dirname() + `/../${year}/${day}`;
