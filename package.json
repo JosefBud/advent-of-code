@@ -21,11 +21,11 @@
   },
   "homepage": "https://github.com/JosefBud/advent-of-code#readme",
   "devDependencies": {
-    "@types/node": "^22.10.1",
-    "prettier": "^3.1.0",
-    "tsx": "^4.19.2"
+    "@types/node": "26.6.11",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15"
   },
   "dependencies": {
-    "re2js": "^0.4.3"
+    "re2js": "2.10.0"
   }
 }
