@@ -121,14 +121,18 @@ export const getCallerFilePath = () => {
   );
 };
 
-export const getInput = () => {
+export const getInput = (trim = true) => {
   const path = getCallerFilePath();
-  return fsSync.readFileSync(path + '/input.txt', { encoding: 'utf-8' });
+  const input = fsSync.readFileSync(path + '/input.txt', { encoding: 'utf-8' });
+  if (trim) return input.trim();
+  return input;
 };
 
-export const getExampleInput = () => {
+export const getExampleInput = (trim = true) => {
   const path = getCallerFilePath();
-  return fsSync.readFileSync(path + '/example-input.txt', {
+  const input = fsSync.readFileSync(path + '/example-input.txt', {
     encoding: 'utf-8',
   });
+  if (trim) return input.trim();
+  return input;
 };
